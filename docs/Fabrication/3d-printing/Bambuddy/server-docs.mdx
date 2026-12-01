@@ -9,3 +9,34 @@ sidebar_position: 4
 DO NOT TOUCH THIS PAGE, **OR THE SERVER** UNLESS YOU KNOW WHAT YOU'RE DOING
 :::
 
+### General Layout
+
+There are two major components - the server laptop and the radio. 
+The radio hosts the wifi network the printers connect to (`4653-Printer`) and the laptop connects to it by ethernet.
+
+### Network Topology
+This is pretty simple.
+```mermaid
+graph TD;
+    A[Printers]-->B[4653-Printer Wifi];
+    A-->B;
+    A-->B;
+    B-->C[VH-109 Robot Radio];
+    C-->D[Server Laptop];
+    D-->E[Bambuddy Docker Container];
+    E-->F[Bosco Wifi];
+
+```
+
+### Electrical
+The radio is powered off of an old radio 12v adapter sliced up and spliced in. Feel free to improve,
+or just swap it for an actual router (there's a few in the Programming Cabinet [R02])
+
+### Server Access
+<details>
+  <summary>If you actually need this, the credentials are below. PLEASE do not screw around with this</summary>
+  The username is: `printer_admin`
+  The password is: `GoBosco321`
+
+  If you don't know how to do this (ie, you need a command) you should not be doing it anyway
+</details>
